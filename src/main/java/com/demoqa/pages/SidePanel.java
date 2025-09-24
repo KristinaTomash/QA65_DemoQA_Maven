@@ -1,6 +1,7 @@
 package com.demoqa.pages;
 
 import com.demoqa.pages.alertsFrameWindows.AlertsPage;
+import com.demoqa.pages.alertsFrameWindows.BrowserWindows;
 import com.demoqa.pages.alertsFrameWindows.FramePage;
 import com.demoqa.pages.bookstore.LoginPage;
 import org.openqa.selenium.WebDriver;
@@ -30,5 +31,18 @@ public class SidePanel extends BasePage{
     public SidePanel selectFrame() {
         clickWithJS(frames,0,300);
         return new SidePanel(driver);
+    }
+    @FindBy(xpath = "//span[.='Nested Frames']")
+    WebElement nestedFrames;
+
+    public FramePage selectNestedFrames() {
+        clickWithJS(nestedFrames,0,300);
+        return new FramePage(driver);
+    }
+    @FindBy(xpath = "//span[.='Browser Windows']")
+    WebElement browserWindows;
+    public BrowserWindows selectBrowserWindows() {
+        clickWithJS(browserWindows,0,300);
+        return new BrowserWindows(driver);
     }
 }
