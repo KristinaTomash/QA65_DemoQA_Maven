@@ -11,12 +11,21 @@ public class SelectTests extends TestBase{
     public void precondition(){
 
         new HomePage(driver).getWidgets();
-        new SidePanel(driver).getSelectMenu();
+        new SidePanel(driver).getSelectMenu().hideIframes();
     }
     @Test
     public void selectOldStyleTest(){
         new SelectMenuPage(driver).selectOldStyle("Green")
-                .verifyColor("Green");
+                .verifyColor();
+
+    }
+    @Test
+    public void multiSelectTest(){
+        new SelectMenuPage(driver).multiSelect(new String[]{"Red","Green"});
+    }
+    @Test
+    public void standardMultiSelectTest(){
+        new SelectMenuPage(driver).standardMultiSelect(new String[]{"Volvo","Audi"});
 
     }
 }
