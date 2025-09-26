@@ -39,6 +39,8 @@ public class SelectMenuPage extends BasePage {
 
         for (int i = 0; i < colors.length ; i++) {
             if (colors[i] !=null){
+                //очистка все выбранные опции
+
                 inputSelect.sendKeys(colors[i]);
                 inputSelect.sendKeys(Keys.ENTER);
             }

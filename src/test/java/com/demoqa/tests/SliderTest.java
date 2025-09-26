@@ -15,6 +15,7 @@ public class SliderTest extends TestBase{
     }
     @Test
     public void sliderTest(){
-        new SliderPage(driver).moveSliderInHorizontalDirection();
+        new SliderPage(driver).moveSliderInHorizontalDirection()
+                .verifySlider("100");
     }
 }
