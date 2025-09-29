@@ -17,6 +17,10 @@ public class JSExecutorTests extends TestBase{
         new TextBoxPage(driver).enterDataWithJS("Jan Tub","jamal@gmail.com")
                 .clickOnSubmitWithJS()
                 .refreshWithJS()
-                .getInnerTextWithJS();
+                .getInnerTextWithJS()
+                .verifyURLWithJS()
+                .navigateToNewPageWithJS()
+                .verifyTitleOfPageWithJS()
+                .generateAlertWithJS();
     }
 }

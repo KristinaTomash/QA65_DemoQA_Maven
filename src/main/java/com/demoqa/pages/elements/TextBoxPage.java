@@ -34,4 +34,26 @@ public class TextBoxPage extends BasePage {
         System.out.println("******************************************");
         return this;
     }
+
+    public TextBoxPage verifyURLWithJS() {
+        String url = js.executeScript("return document.URL;").toString();
+        System.out.println("URL of the site is "+ url);
+        return this;
+    }
+
+    public TextBoxPage navigateToNewPageWithJS() {
+        js.executeScript("window.location='https://icarro-v1.netlify.app/search?page=0&size=10';");
+        return this;
+    }
+
+    public TextBoxPage verifyTitleOfPageWithJS() {
+        String title = js.executeScript("return document.title;").toString();
+        System.out.println("Title of page is "+ title);
+        return this;
+    }
+
+    public TextBoxPage generateAlertWithJS() {
+        js.executeScript("alert('Hello');");
+        return this;
+    }
 }

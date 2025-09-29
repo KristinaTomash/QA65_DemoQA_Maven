@@ -5,6 +5,7 @@ import com.demoqa.pages.alertsFrameWindows.BrowserWindows;
 import com.demoqa.pages.alertsFrameWindows.FramePage;
 import com.demoqa.pages.bookstore.LoginPage;
 import com.demoqa.pages.elements.ButtonsPage;
+import com.demoqa.pages.elements.LinksImagesPage;
 import com.demoqa.pages.elements.TextBoxPage;
 import com.demoqa.pages.interactions.DroppablePage;
 import com.demoqa.pages.widgets.MenuPage;
@@ -96,5 +97,21 @@ public class SidePanel extends BasePage{
     public TextBoxPage selectTextBox() {
         click(textBox);
         return new TextBoxPage(driver);
+    }
+
+    @FindBy(xpath = "//span[.='Links']")
+    WebElement links;
+
+    public LinksImagesPage selectLinks() {
+        clickWithJS(links,0,300);
+        return new LinksImagesPage(driver);
+    }
+    @FindBy(xpath = "//span[.='Broken Links - Images']")
+    WebElement brokenLinksImages;
+
+    public LinksImagesPage selectBrokenLinksImages() {
+        clickWithJS(brokenLinksImages,0,300);
+
+        return new LinksImagesPage(driver);
     }
 }
